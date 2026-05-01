@@ -9,7 +9,7 @@ export async function GET(
   { params }: { params: Promise<{ provider: string }> },
 ) {
   const { provider } = await params;
-  const baseUrl = getBaseUrl();
+  const baseUrl = await getBaseUrl();
 
   const fail = (reason: string) =>
     NextResponse.redirect(new URL(`/integrations?error=${reason}`, baseUrl));

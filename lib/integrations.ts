@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { tokenStore, syncStore, lastSyncStore, type StoredToken, type SyncedSleepRecord } from "@/lib/store";
 import { PROVIDERS, type ProviderKey } from "@/lib/providers";
 
@@ -82,7 +83,7 @@ async function refreshAccessToken(
     client_secret: clientSecret,
   });
 
-  const res = await fetch(new URL(cfg.tokenUrl, getBaseUrl()), {
+  const res = await fetch(new URL(cfg.tokenUrl, await getBaseUrl()), {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
     body,
@@ -102,10 +103,12 @@ async function refreshAccessToken(
   };
 }
 
-export function getBaseUrl(): string {
-  if (process.env.BASE_URL) return process.env.BASE_URL;
-  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
-  return "http://localhost:3000";
+export async function getBaseUrl(): Promise<string> {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  if (!host) throw new Error("missing host header — getBaseUrl must be called in request scope");
+  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+  return `${proto}://${host}`;
 }
 
 export function getSyncedRecords(userId: string, provider: ProviderKey): SyncedSleepRecord[] {

@@ -9,7 +9,7 @@ export async function syncProvider(userId: string, provider: ProviderKey): Promi
   if (!accessToken) return { error: "no_valid_token" };
 
   const cfg = PROVIDERS[provider];
-  const url = new URL(cfg.dataUrl, getBaseUrl());
+  const url = new URL(cfg.dataUrl, await getBaseUrl());
 
   const res = await fetch(url, {
     headers: { Authorization: `Bearer ${accessToken}` },

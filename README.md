@@ -29,7 +29,7 @@ Open `http://localhost:3000` — it redirects to `/integrations`. You'll see two
 - **FakeFit** — fully wired. Click *Connect FakeFit* → consent screen → *Allow* → you're back on `/integrations` with FakeFit connected and 7 records synced.
 - **FakeRing** — partially wired. The fake-provider routes (`/api/fake-ring/*`) are running; clicking *Connect FakeRing* currently returns `501 not_implemented` from the integration-app side. Wiring that up is the interview task — see [TASK.md](./TASK.md).
 
-Click *Sync now* on the FakeFit card a few times. Notice the record count grows past the 7 actual records. That duplication is intentional (see TASK.md).
+Click *Sync now* on the FakeFit card a few times.
 
 ---
 
@@ -41,7 +41,8 @@ Click *Sync now* on the FakeFit card a few times. Notice the record count grows 
    - `STATE_SECRET` — generate with the `node -e` command above.
    - `FAKE_FIT_CLIENT_ID`, `FAKE_FIT_CLIENT_SECRET` — copy values from `.env.example` (they validate against the in-repo fake provider).
    - `FAKE_RING_CLIENT_ID`, `FAKE_RING_CLIENT_SECRET` — same.
-   - `BASE_URL` — leave unset; the app falls back to `https://${VERCEL_URL}` automatically.
+
+   The base URL is derived from the incoming request, so no `BASE_URL` env var is needed — preview deploys, custom domains, and production all work without configuration.
 4. Deploy.
 
 Tokens and synced records live in serverless function memory, so a cold start (or a redeploy) wipes connection state. That's fine for a 45-minute interview session.

@@ -31,7 +31,7 @@ export async function POST(
   const codeChallenge = await codeChallengeFromVerifier(codeVerifier);
   const state = encryptState({ userId: user.id, provider, codeVerifier });
 
-  const baseUrl = getBaseUrl();
+  const baseUrl = await getBaseUrl();
   const authUrl = new URL(cfg.authUrl, baseUrl);
   authUrl.searchParams.set("client_id", clientId);
   authUrl.searchParams.set(
