@@ -1,0 +1,32 @@
+[
+  {
+    "id": "u_sarah",
+    "name": "Sarah Chen",
+    "phone": "+14155550101",
+    "timezone": "America/Los_Angeles"
+  },
+  {
+    "id": "u_marcus",
+    "name": "Marcus Reyes",
+    "phone": "+12125550144",
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "u_priya",
+    "name": "Priya Anand",
+    "phone": "+447700900123",
+    "timezone": "Europe/London"
+  },
+  {
+    "id": "u_jonas",
+    "name": "Jonas Weber",
+    "phone": "+4915123456789",
+    "timezone": "Europe/Berlin"
+  },
+  {
+    "id": "u_yuki",
+    "name": "Yuki Tanaka",
+    "phone": "+819012345678",
+    "timezone": "Asia/Tokyo"
+  }
+]

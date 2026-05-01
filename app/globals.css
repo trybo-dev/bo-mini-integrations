@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b0b0f;
+  --surface: #16161d;
+  --surface-2: #1f1f29;
+  --border: #2a2a36;
+  --text: #ededf2;
+  --text-muted: #9a9aa8;
+  --accent: #7c5cff;
+  --success: #4ade80;
+  --warn: #fbbf24;
+}
+
+html, body {
+  background: var(--background);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

@@ -1,0 +1,7 @@
+{
+  "ff_user_001": { "boUserId": "u_sarah", "email": "sarah@example.com" },
+  "ff_user_002": { "boUserId": "u_marcus", "email": "marcus@example.com" },
+  "ff_user_003": { "boUserId": "u_priya", "email": "priya@example.com" },
+  "ff_user_004": { "boUserId": "u_jonas", "email": "jonas@example.com" },
+  "ff_user_005": { "boUserId": "u_yuki", "email": "yuki@example.com" }
+}
